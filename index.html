@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FEE500">
+  <title>AI 비서실</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── 로그인 ───────────────────────────────────────────── -->
+    <section id="login-screen" class="screen login-screen">
+      <div class="login-card">
+        <div class="brand"><span class="brand-mark">AI</span> 비서실</div>
+        <h1>메타 뮤즈 · 피클 AI<br>데스크</h1>
+        <p class="muted">허용된 구글 계정으로만 들어올 수 있어요.</p>
+        <div id="gsi-button" class="gsi-button"></div>
+        <p id="login-error" class="notice error" hidden></p>
+        <p id="config-warning" class="notice warn" hidden>
+          <code>config.js</code> 에 <code>GOOGLE_CLIENT_ID</code> 와
+          <code>RELAY_URL</code> 을 채워 주세요.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── 데스크 ───────────────────────────────────────────── -->
+    <section id="desk-screen" class="screen desk-screen" hidden>
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">AI</span> 비서실</div>
+        <div class="who">
+          <span id="user-email" class="email"></span>
+          <button id="logout" class="ghost small" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="화면 선택">
+        <button id="tab-direct" class="tab active" role="tab" aria-selected="true"
+                aria-controls="panel-direct" type="button">비서실 지시</button>
+        <button id="tab-chat" class="tab" role="tab" aria-selected="false"
+                aria-controls="panel-chat" type="button">에이전트 채팅방</button>
+      </nav>
+
+      <main class="panels">
+
+        <!-- 1. 비서실 지시 -->
+        <section id="panel-direct" class="panel" role="tabpanel" aria-labelledby="tab-direct">
+          <div class="panel-head">
+            <h2>한 번만 지시하기</h2>
+            <span id="direct-status" class="status muted">불러오는 중…</span>
+          </div>
+
+          <div class="direct-form">
+            <label class="field target">
+              <span>대상</span>
+              <select id="direct-target">
+                <option value="agent-room">메타 뮤즈</option>
+                <option value="pickle">피클 AI</option>
+              </select>
+            </label>
+            <label class="field grow">
+              <span>내용</span>
+              <textarea id="direct-input" rows="2"
+                        placeholder="예: 내일 오전 일정 정리해줘"></textarea>
+            </label>
+            <button id="direct-send" class="send" type="button">보내기</button>
+          </div>
+
+          <p class="hint muted">25초마다 새 답변을 확인해요. 화면에 뜨면 자동으로 확인 처리됩니다.</p>
+          <ul id="direct-list" class="direct-list"></ul>
+        </section>
+
+        <!-- 2. 에이전트 채팅방 -->
+        <section id="panel-chat" class="panel panel-chat" role="tabpanel"
+                 aria-labelledby="tab-chat" hidden>
+          <div class="panel-head chat-head">
+            <h2>에이전트 채팅방</h2>
+            <div class="head-actions">
+              <button id="chat-clear" class="ghost small" type="button">정리</button>
+              <button id="chat-undo" class="ghost small" type="button" hidden>되돌리기</button>
+            </div>
+          </div>
+
+          <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+          <div class="compose">
+            <div class="compose-modes" role="group" aria-label="질문 방식">
+              <button id="mode-single" class="mode active" type="button">💬 1회 질문</button>
+              <button id="mode-meeting" class="mode" type="button">🤝 자동 회의</button>
+            </div>
+
+            <div id="turns-pills" class="pills" role="group" aria-label="회의 턴 수" hidden>
+              <button class="pill" data-turns="4" type="button">4턴</button>
+              <button class="pill" data-turns="6" type="button">6턴</button>
+              <button class="pill" data-turns="8" type="button">8턴</button>
+            </div>
+
+            <p id="compose-hint" class="hint muted">뮤즈에게 한 번 물어봐요.</p>
+
+            <div class="input-row">
+              <textarea id="chat-input" rows="1"
+                        placeholder="메타 뮤즈에게 한 번 물어보기"></textarea>
+              <button id="chat-send" class="send" type="button">보내기</button>
+            </div>
+            <p id="chat-status" class="status muted">28초마다 새 소식을 확인해요.</p>
+          </div>
+        </section>
+
+      </main>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script async defer src="https://accounts.google.com/gsi/client"></script>
+</body>
+</html>
