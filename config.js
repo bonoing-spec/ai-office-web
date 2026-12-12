@@ -1,7 +1,7 @@
 /* AI 비서실 — 공개 설정만 둡니다. 비밀값(공용 키·토큰)은 절대 넣지 마세요. */
 window.AI_OFFICE_CONFIG = {
   // Google Cloud > OAuth 클라이언트 ID (웹 애플리케이션)
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+  GOOGLE_CLIENT_ID: "160282531669-hl3m28n91rngagfc8c2jo18cuudq9kte.apps.googleusercontent.com",
 
   // Render 에 배포한 릴레이 주소 (끝에 / 없이)
   RELAY_URL: "https://YOUR-RELAY.onrender.com",
