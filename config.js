@@ -4,7 +4,7 @@ window.AI_OFFICE_CONFIG = {
   GOOGLE_CLIENT_ID: "160282531669-hl3m28n91rngagfc8c2jo18cuudq9kte.apps.googleusercontent.com",
 
   // Render 에 배포한 릴레이 주소 (끝에 / 없이)
-  RELAY_URL: "https://YOUR-RELAY.onrender.com",
+  RELAY_URL: "https://ai-office-relay-r21n.onrender.com",
 
   // 폴링 주기 (ms) — 비서실 지시 25초, 채팅방 28초
   POLL_DIRECT_MS: 25000,
